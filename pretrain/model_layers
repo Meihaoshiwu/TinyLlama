@@ -1,0 +1,1118 @@
+{'model_name': 'tiny_LLaMA_1b', 'name': 'tinyllama_1b', 'muon_env_path': '/home/ma-user/sfs_turbo/sudetong/', 'num_of_devices': 2, 'global_batch_size': 16, 'learning_rate': 0.0004, 'micro_batch_size': 4, 'max_step': 1000, 'warmup_steps': 20, 'log_step_interval': 50, 'eval_iters': 100, 'save_step_interval': 100, 'eval_step_interval': 5000, 'weight_decay': 0.1, 'beta1': 0.9, 'beta2': 0.95, 'grad_clip': 1.0, 'decay_lr': True, 'min_lr': 4e-05, 'batch_size': 8, 'gradient_accumulation_steps': 2, 'warmup_iters': 40, 'max_iters': 2000, 'lr_decay_iters': 2000, 'log_iter_interval': 100}
+start create train_dataloader:/home/ma-user/sfs_turbo/sudetong/TokenizedData
+***********data_dir=/home/ma-user/sfs_turbo/sudetong/TokenizedData
+val_dataloader is none:None
+Loading model with {'org': 'StatNLP-research', 'name': 'tiny_LLaMA_1b', 'block_size': 2048, 'vocab_size': 32000, 'padding_multiple': 64, 'padded_vocab_size': 32000, 'n_layer': 22, 'n_head': 32, 'n_embd': 2048, 'rotary_percentage': 1.0, 'parallel_residual': False, 'bias': False, 'n_query_groups': 4, 'shared_attention_norm': False, '_norm_class': 'FusedRMSNorm', 'norm_eps': 1e-05, '_mlp_class': 'LLaMAMLP', 'intermediate_size': 5632, 'condense_ratio': 1}
+Time to instantiate model: 11.40 seconds.
+Total parameters 1,100,048,384
+FSDP封装前检查检查各个层的名称和形状：
+Parameter Name                                               | Shape                | Target Optimizer
+----------------------------------------------------------------------------------------------------
+lm_head.weight                                               | [32000, 2048]        | ADAMW
+transformer.wte.weight                                       | [32000, 2048]        | MUON
+transformer.h.0.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.0.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.0.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.0.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.0.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.0.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.0.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.1.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.1.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.1.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.1.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.1.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.1.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.1.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.2.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.2.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.2.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.2.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.2.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.2.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.2.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.3.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.3.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.3.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.3.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.3.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.3.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.3.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.4.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.4.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.4.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.4.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.4.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.4.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.4.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.5.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.5.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.5.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.5.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.5.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.5.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.5.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.6.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.6.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.6.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.6.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.6.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.6.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.6.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.7.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.7.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.7.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.7.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.7.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.7.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.7.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.8.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.8.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.8.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.8.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.8.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.8.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.8.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.9.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.9.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.9.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.9.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.9.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.9.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.9.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.10.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.10.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.10.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.10.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.10.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.10.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.10.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.11.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.11.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.11.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.11.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.11.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.11.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.11.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.12.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.12.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.12.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.12.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.12.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.12.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.12.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.13.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.13.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.13.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.13.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.13.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.13.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.13.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.14.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.14.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.14.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.14.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.14.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.14.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.14.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.15.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.15.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.15.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.15.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.15.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.15.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.15.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.16.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.16.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.16.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.16.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.16.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.16.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.16.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.17.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.17.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.17.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.17.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.17.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.17.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.17.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.18.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.18.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.18.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.18.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.18.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.18.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.18.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.19.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.19.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.19.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.19.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.19.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.19.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.19.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.20.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.20.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.20.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.20.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.20.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.20.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.20.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.21.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.21.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.21.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.21.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.21.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.21.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.21.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.ln_f._norm.weight                                | [2048]               | ADAMW
+----------------------------------------
+总计: Muon 分配 111 层, AdamW 分配 46 层
+----------------------------------------
+FSDP封装后再次检查各个层的名称，顺便检查use_orig_params效果
+Parameter Name                                               | Shape                | Target Optimizer
+----------------------------------------------------------------------------------------------------
+_forward_module._fsdp_wrapped_module.lm_head.weight          | [65536000]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.wte.weight  | [1024]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMWmodelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1425562 [0] NCCL INFO Bootstrap: Using eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1425562 [0] NCCL INFO cudaDriverVersion 12020
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1425562 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1425562 [0] NCCL INFO Comm config Blocking set to 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net-none.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [4]mlx5_4:1/RoCE [5]mlx5_5:1/RoCE [6]mlx5_6:1/RoCE [7]mlx5_7:1/RoCE [RO]; OOB eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Initialized NET plugin IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Assigned NET plugin IB to comm
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Using network IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO ncclCommInitRankConfig comm 0xc1b7c40 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 75000 commId 0x493e8a61307e2c16 - Init START
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Bootstrap timings total 1.934394 (create 0.000023, send 0.000060, recv 1.933917, ring 0.000015, delay 0.000000)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Setting affinity for GPU 0 to 0-31,64-95
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO comm 0xc1b7c40 rank 0 nRanks 2 nNodes 1 localRanks 2 localRank 0 MNNVL 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 00/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 01/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 02/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 03/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 04/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 05/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 06/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 07/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 08/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 09/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 10/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 11/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 12/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 13/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 14/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 15/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 16/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 17/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1425808 [1] NCCL INFO cudaDriverVersion 12020
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1425808 [1] NCCL INFO Bootstrap: Using eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1425808 [1] NCCL INFO NCCL version 2.27.3+cuda12.9
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1425808 [1] NCCL INFO Comm config Blocking set to 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net-none.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [4]mlx5_4:1/RoCE [5]mlx5_5:1/RoCE [6]mlx5_6:1/RoCE [7]mlx5_7:1/RoCE [RO]; OOB eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Initialized NET plugin IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Assigned NET plugin IB to comm
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Using network IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO ncclCommInitRankConfig comm 0xca47330 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 78000 commId 0x493e8a61307e2c16 - Init START
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Bootstrap timings total 0.016060 (create 0.000023, send 0.015557, recv 0.000096, ring 0.000069, delay 0.000000)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Setting affinity for GPU 1 to 0-31,64-95
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO comm 0xca47330 rank 1 nRanks 2 nNodes 1 localRanks 2 localRank 1 MNNVL 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] -1/-1/-1->1->0 [3] -1/-1/-1->1->0 [4] -1/-1/-1->1->0 [5] -1/-1/-1->1->0 [6] 0/-1/-1->1->-1 [7] 0/-1/-1->1->-1 [8] 0/-1/-1->1->-1 [9] 0/-1/-1->1->-1 [10] 0/-1/-1->1->-1 [11] 0/-1/-1->1->-1 [12] -1/-1/-1->1->0 [13] -1/-1/-1->1->0 [14] -1/-1/-1->1->0 [15] -1/-1/-1->1->0 [16] -1/-1/-1->1->0 [17] -1/-1/-1->1->0 [18] 0/-1/-1->1->-1 [19] 0/-1/-1->1->-1 [20] 0/-1/-1->1->-1 [21] 0/-1/-1->1->-1 [22] 0/-1/-1->1->-1 [23] 0/-1/-1->1->-1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO P2P Chunksize set to 524288
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426349 [1] NCCL INFO [Proxy Service] Device 1 CPU core 2
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426350 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO ncclCommInitRankConfig comm 0xca47330 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 78000 commId 0x493e8a61307e2c16 - Init COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426338 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 2 total 0.24 (kernels 0.13, alloc 0.03, bootstrap 0.02, allgathers 0.00, fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 18/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 19/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 20/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 21/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 22/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Channel 23/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] -1/-1/-1->0->1 [7] -1/-1/-1->0->1 [8] -1/-1/-1->0->1 [9] -1/-1/-1->0->1 [10] -1/-1/-1->0->1 [11] -1/-1/-1->0->1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] -1/-1/-1->0->1 [19] -1/-1/-1->0->1 [20] -1/-1/-1->0->1 [21] -1/-1/-1->0->1 [22] -1/-1/-1->0->1 [23] -1/-1/-1->0->1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO P2P Chunksize set to 524288
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426351 [0] NCCL INFO [Proxy Service] Device 0 CPU core 68
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426352 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 5
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO CC Off, workFifoBytes 1048576
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO ncclCommInitRankConfig comm 0xc1b7c40 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 75000 commId 0x493e8a61307e2c16 - Init COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426272 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 2.18 (kernels 0.14, alloc 0.04, bootstrap 1.93, allgathers 0.00, topo 0.04, graphs 0.00, connections 0.01, rest 0.01)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-topo 0.04, graphs 0.00, connections 0.01, rest 0.01)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 08/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 09/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 10/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 11/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 12/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 13/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 14/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 15/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 16/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 17/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 18/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 19/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 20/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 21/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 22/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Channel 23/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426353 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+worker-0:1425562:1426354 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426354 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+start create train_dataloader:/home/ma-user/sfs_turbo/sudetong/TokenizedData
+***********data_dir=/home/ma-user/sfs_turbo/sudetong/TokenizedData
+val_dataloader is none:None
+
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.ln_f._norm.weight | [0]                  | ADAMW
+----------------------------------------
+总计: Muon 分配 0 层, AdamW 分配 157 层
+----------------------------------------
+
+[Check Finished] 命名与形状校验完成，程序正在主动退出以节省显存。
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426349 [1] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426351 [0] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426351 [0] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425562:1426358 [0] NCCL INFO comm 0xc1b7c40 rank 0 nranks 2 cudaDev 0 busId 75000 - Abort COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1425808:1426360 [1] NCCL INFO comm 0xca47330 rank 1 nranks 2 cudaDev 1 busId 78000 - Abort COMPLETE
+{'model_name': 'tiny_LLaMA_1b', 'name': 'tinyllama_1b', 'muon_env_path': '/home/ma-user/sfs_turbo/sudetong/', 'num_of_devices': 2, 'global_batch_size': 16, 'learning_rate': 0.0004, 'micro_batch_size': 4, 'max_step': 1000, 'warmup_steps': 20, 'log_step_interval': 50, 'eval_iters': 100, 'save_step_interval': 100, 'eval_step_interval': 5000, 'weight_decay': 0.1, 'beta1': 0.9, 'beta2': 0.95, 'grad_clip': 1.0, 'decay_lr': True, 'min_lr': 4e-05, 'batch_size': 8, 'gradient_accumulation_steps': 2, 'warmup_iters': 40, 'max_iters': 2000, 'lr_decay_iters': 2000, 'log_iter_interval': 100}
+start create train_dataloader:/home/ma-user/sfs_turbo/sudetong/TokenizedData
+***********data_dir=/home/ma-user/sfs_turbo/sudetong/TokenizedData
+val_dataloader is none:None
+Loading model with {'org': 'StatNLP-research', 'name': 'tiny_LLaMA_1b', 'block_size': 2048, 'vocab_size': 32000, 'padding_multiple': 64, 'padded_vocab_size': 32000, 'n_layer': 22, 'n_head': 32, 'n_embd': 2048, 'rotary_percentage': 1.0, 'parallel_residual': False, 'bias': False, 'n_query_groups': 4, 'shared_attention_norm': False, '_norm_class': 'FusedRMSNorm', 'norm_eps': 1e-05, '_mlp_class': 'LLaMAMLP', 'intermediate_size': 5632, 'condense_ratio': 1}
+Time to instantiate model: 11.29 seconds.
+Total parameters 1,100,048,384
+FSDP封装前检查检查各个层的名称和形状：
+Parameter Name                                               | Shape                | Target Optimizer
+----------------------------------------------------------------------------------------------------
+lm_head.weight                                               | [32000, 2048]        | ADAMW
+transformer.wte.weight                                       | [32000, 2048]        | MUON
+transformer.h.0.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.0.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.0.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.0.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.0.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.0.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.0.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.1.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.1.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.1.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.1.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.1.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.1.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.1.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.2.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.2.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.2.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.2.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.2.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.2.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.2.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.3.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.3.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.3.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.3.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.3.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.3.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.3.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.4.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.4.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.4.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.4.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.4.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.4.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.4.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.5.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.5.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.5.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.5.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.5.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.5.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.5.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.6.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.6.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.6.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.6.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.6.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.6.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.6.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.7.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.7.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.7.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.7.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.7.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.7.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.7.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.8.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.8.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.8.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.8.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.8.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.8.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.8.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.9.norm_1._norm.weight                          | [2048]               | ADAMW
+transformer.h.9.attn.attn.weight                             | [2560, 2048]         | MUON
+transformer.h.9.attn.proj.weight                             | [2048, 2048]         | MUON
+transformer.h.9.norm_2._norm.weight                          | [2048]               | ADAMW
+transformer.h.9.mlp.swiglu.w1.weight                         | [5632, 2048]         | MUON
+transformer.h.9.mlp.swiglu.w2.weight                         | [5632, 2048]         | MUON
+transformer.h.9.mlp.swiglu.w3.weight                         | [2048, 5632]         | MUON
+transformer.h.10.norm_1._norm.weight                         | [2048]               | ADAMWmodelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504041 [0] NCCL INFO Bootstrap: Using eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504041 [0] NCCL INFO cudaDriverVersion 12020
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504041 [0] NCCL INFO NCCL version 2.27.3+cuda12.9
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504041 [0] NCCL INFO Comm config Blocking set to 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net-none.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [4]mlx5_4:1/RoCE [5]mlx5_5:1/RoCE [6]mlx5_6:1/RoCE [7]mlx5_7:1/RoCE [RO]; OOB eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Initialized NET plugin IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Assigned NET plugin IB to comm
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Using network IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO ncclCommInitRankConfig comm 0xc1c3760 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 75000 commId 0x3bbe89d2d279a82e - Init START
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Bootstrap timings total 0.540926 (create 0.000021, send 0.000058, recv 0.539954, ring 0.000015, delay 0.000001)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Setting affinity for GPU 0 to 0-31,64-95
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO comm 0xc1c3760 rank 0 nRanks 2 nNodes 1 localRanks 2 localRank 0 MNNVL 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 00/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 01/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 02/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 03/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 04/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 05/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 06/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 07/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 08/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 09/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 10/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 11/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 12/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 13/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 14/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 15/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 16/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 17/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504289 [1] NCCL INFO cudaDriverVersion 12020
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504289 [1] NCCL INFO Bootstrap: Using eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504289 [1] NCCL INFO NCCL version 2.27.3+cuda12.9
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504289 [1] NCCL INFO Comm config Blocking set to 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net-none.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [4]mlx5_4:1/RoCE [5]mlx5_5:1/RoCE [6]mlx5_6:1/RoCE [7]mlx5_7:1/RoCE [RO]; OOB eth0:172.16.0.169<0>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Initialized NET plugin IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Assigned NET plugin IB to comm
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Using network IB
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO ncclCommInitRankConfig comm 0xda2b520 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 78000 commId 0x3bbe89d2d279a82e - Init START
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Bootstrap timings total 0.046165 (create 0.000022, send 0.044845, recv 0.000080, ring 0.000013, delay 0.000000)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Setting affinity for GPU 1 to 0-31,64-95
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO comm 0xda2b520 rank 1 nRanks 2 nNodes 1 localRanks 2 localRank 1 MNNVL 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] -1/-1/-1->1->0 [3] -1/-1/-1->1->0 [4] -1/-1/-1->1->0 [5] -1/-1/-1->1->0 [6] 0/-1/-1->1->-1 [7] 0/-1/-1->1->-1 [8] 0/-1/-1->1->-1 [9] 0/-1/-1->1->-1 [10] 0/-1/-1->1->-1 [11] 0/-1/-1->1->-1 [12] -1/-1/-1->1->0 [13] -1/-1/-1->1->0 [14] -1/-1/-1->1->0 [15] -1/-1/-1->1->0 [16] -1/-1/-1->1->0 [17] -1/-1/-1->1->0 [18] 0/-1/-1->1->-1 [19] 0/-1/-1->1->-1 [20] 0/-1/-1->1->-1 [21] 0/-1/-1->1->-1 [22] 0/-1/-1->1->-1 [23] 0/-1/-1->1->-1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO P2P Chunksize set to 524288
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504778 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 16
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504777 [1] NCCL INFO [Proxy Service] Device 1 CPU core 15
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO ncclCommInitRankConfig comm 0xda2b520 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 78000 commId 0x3bbe89d2d279a82e - Init COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504766 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 2 total 0.27 (kernels 0.13, alloc 0.03, bootstrap 0.05, allgathers 0.00fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 18/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 19/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 20/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 21/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 22/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Channel 23/24 : 0 1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] -1/-1/-1->0->1 [7] -1/-1/-1->0->1 [8] -1/-1/-1->0->1 [9] -1/-1/-1->0->1 [10] -1/-1/-1->0->1 [11] -1/-1/-1->0->1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] -1/-1/-1->0->1 [19] -1/-1/-1->0->1 [20] -1/-1/-1->0->1 [21] -1/-1/-1->0->1 [22] -1/-1/-1->0->1 [23] -1/-1/-1->0->1
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO P2P Chunksize set to 524288
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504780 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 66
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504779 [0] NCCL INFO [Proxy Service] Device 0 CPU core 65
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO 24 coll channels, 24 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO CC Off, workFifoBytes 1048576
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO ncclCommInitRankConfig comm 0xc1c3760 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 75000 commId 0x3bbe89d2d279a82e - Init COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504757 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.78 (kernels 0.14, alloc 0.03, bootstrap 0.54, allgathers 0.00, topo 0.05, graphs 0.00, connections 0.01, rest 0.00)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee, topo 0.05, graphs 0.00, connections 0.01, rest 0.01)
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 08/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 09/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 10/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 11/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 12/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 13/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 14/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 15/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 16/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 17/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 18/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 19/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 20/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 21/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 22/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Channel 23/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504782 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+-worker-0:1504041:1504781 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504781 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+
+transformer.h.10.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.10.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.10.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.10.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.10.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.10.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.11.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.11.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.11.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.11.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.11.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.11.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.11.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.12.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.12.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.12.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.12.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.12.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.12.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.12.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.13.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.13.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.13.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.13.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.13.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.13.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.13.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.14.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.14.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.14.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.14.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.14.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.14.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.14.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.15.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.15.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.15.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.15.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.15.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.15.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.15.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.16.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.16.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.16.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.16.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.16.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.16.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.16.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.17.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.17.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.17.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.17.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.17.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.17.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.17.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.18.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.18.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.18.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.18.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.18.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.18.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.18.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.19.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.19.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.19.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.19.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.19.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.19.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.19.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.20.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.20.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.20.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.20.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.20.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.20.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.20.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.h.21.norm_1._norm.weight                         | [2048]               | ADAMW
+transformer.h.21.attn.attn.weight                            | [2560, 2048]         | MUON
+transformer.h.21.attn.proj.weight                            | [2048, 2048]         | MUON
+transformer.h.21.norm_2._norm.weight                         | [2048]               | ADAMW
+transformer.h.21.mlp.swiglu.w1.weight                        | [5632, 2048]         | MUON
+transformer.h.21.mlp.swiglu.w2.weight                        | [5632, 2048]         | MUON
+transformer.h.21.mlp.swiglu.w3.weight                        | [2048, 5632]         | MUON
+transformer.ln_f._norm.weight                                | [2048]               | ADAMW
+----------------------------------------
+总计: Muon 分配 111 层, AdamW 分配 46 层
+----------------------------------------
+
+Parameter Name                                               | Rank 0 Size  | Rank 1 Size
+------------------------------------------------------------------------------------------
+_forward_module._fsdp_wrapped_module.lm_head.weight          | 65536000     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.wte.weight  | 1024         | 65534976     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_1._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.attn.weight | 5242880      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.proj.weight | 4194304      | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_2._norm.weight | 2048         | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w1.weight | 11534336     | 0            [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w2.weight | 1046528      | 10487808     [SPLIT]
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w3.weight | 0            | 11534336     [FULL ON ONE]
+_forward_module._fsdp_wrapped_module.transformer.ln_f._norm.weight | 0            | 2048         [FULL ON ONE]
+FSDP封装后再次检查各个层的名称，顺便检查use_orig_params效果
+Parameter Name                                               | Shape                | Target Optimizer
+----------------------------------------------------------------------------------------------------
+_forward_module._fsdp_wrapped_module.lm_head.weight          | [65536000]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.wte.weight  | [1024]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.0._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.1._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.2._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.3._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.4._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.5._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.6._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.7._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.8._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.9._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.10._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.11._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.12._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.13._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.14._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.15._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.16._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.17._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.18._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.19._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.20._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_1._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.attn.weight | [5242880]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.attn.proj.weight | [4194304]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.norm_2._norm.weight | [2048]               | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w1.weight | [11534336]           | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w2.weight | [1046528]            | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.h.21._fsdp_wrapped_module.mlp.swiglu.w3.weight | [0]                  | ADAMW
+_forward_module._fsdp_wrapped_module.transformer.ln_f._norm.weight | [0]                  | ADAMW
+----------------------------------------
+总计: Muon 分配 0 层, AdamW 分配 157 层
+----------------------------------------
+
+[Check Finished] 命名与形状校验完成，程序正在主动退出以节省显存。
+start create train_dataloader:/home/ma-user/sfs_turbo/sudetong/TokenizedData
+***********data_dir=/home/ma-user/sfs_turbo/sudetong/TokenizedData
+val_dataloader is none:None
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504777 [1] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504779 [0] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:64 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:81 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO misc/socket.cc:863 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504779 [0] NCCL INFO misc/socket.cc:915 -> 3
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504041:1504790 [0] NCCL INFO comm 0xc1c3760 rank 0 nranks 2 cudaDev 0 busId 75000 - Abort COMPLETE
+modelarts-job-e97b0e21-ee2b-44fa-9eab-be0f56525bee-worker-0:1504289:1504792 [1] NCCL INFO comm 0xda2b520 rank 1 nranks 2 cudaDev 1 busId 78000 - Abort COMPLETE

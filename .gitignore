@@ -5,6 +5,11 @@ __pycache__
 build
 .venv
 .vscode
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.*tar.gz
+./flash-att.*
+hf_test_cache/
 
 # data
 data
